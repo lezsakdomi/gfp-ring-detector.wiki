@@ -1,0 +1,28 @@
+Tried:
+- Pixel-wise difference ("v1")
+  - Not easy to validate
+- Hough
+  - Only works if granules are perfect circle
+  - Resistent to thresholding and loss of data
+  - Promising results (if granules are regular)
+- skeletonize `GFP` and flood from `all_coordinates` on it
+  - GFP is hard to threshold
+- Flood on circleized DsRed
+  - Imperfect scaling
+  - Huge data loss
+- `DsRed` canny
+  - Needs morphological closing
+- Similarity between circleized DsRed and actual ring with a given mask
+- Thinning / skeletonizing in interest area, and counting pixels
+  - Too much variable
+- Custom C++ code: Flooding while we see monotonity
+  - Implemented using cython
+  - Threshold needed - start & end
+  - Hard to code
+  - Fast
+- Csetverikov's find_blobs
+  - Good results in locating the centers
+  - Derivate for locating the perimeters
+    - Only just difference of gaussians
+      - _gamma = 4 --> dog > 0_ is a good filter
+
