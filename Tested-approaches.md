@@ -25,4 +25,5 @@ Tried:
   - Derivate for locating the perimeters
     - Only just difference of gaussians
       - _gamma = 4 --> dog > 0_ is a good filter
+  - See [Wiki:Blob detection](https://en.wikipedia.org/wiki/Blob_detection#The_difference_of_Gaussians_approach)
 
