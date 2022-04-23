@@ -37,3 +37,4 @@ Tried:
     - Outside rings should be recognized
 - Built-in blob detection algorithms
   - `skimage.filters.blob_doh` recognises some black spots too
+  - reverted in 9ed81ece85c0d132dceabd2c763443cbb0a7afbe
