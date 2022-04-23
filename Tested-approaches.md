@@ -20,10 +20,20 @@ Tried:
   - Threshold needed - start & end
   - Hard to code
   - Fast
+  - Actually a good watershed could do it
 - Csetverikov's find_blobs
   - Good results in locating the centers
   - Derivate for locating the perimeters
     - Only just difference of gaussians
       - _gamma = 4 --> dog > 0_ is a good filter
   - See [Wiki:Blob detection](https://en.wikipedia.org/wiki/Blob_detection#The_difference_of_Gaussians_approach)
-
+- Sobel's edge detection
+  - Positive in granules' lumen, except just the very middle, but not fully closed
+    - Take the convex hull and get the perimeter by dilation/erosion
+  - Many errors
+    - Errors can be easily filtered out by checking the angle of the "edge"
+      - After estimating the maximum blob size, work on a smaller image
+  - There are two rings after taking the second derivate: One inside (in reverse direction), and one on the membrane (in right direction)
+    - Outside rings should be recognized
+- Built-in blob detection algorithms
+  - `skimage.filters.blob_doh` recognises some black spots too
