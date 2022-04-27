@@ -21,13 +21,13 @@ Tried:
   - Hard to code
   - Fast
   - Actually a good watershed could do it
-- Csetverikov's find_blobs
+- *Csetverikov's find_blobs*
   - Good results in locating the centers
   - Derivate for locating the perimeters
     - Only just difference of gaussians
       - _gamma = 4 --> dog > 0_ is a good filter
   - See [Wiki:Blob detection](https://en.wikipedia.org/wiki/Blob_detection#The_difference_of_Gaussians_approach)
-- Sobel's edge detection
+- *Sobel's edge detection*
   - Positive in granules' lumen, except just the very middle, but not fully closed
     - Take the convex hull and get the perimeter by dilation/erosion
   - Many errors
